@@ -7,6 +7,9 @@ const titulo = document.querySelector(".app__title");
 const botoes = document.querySelectorAll(".app__card-button");
 const startPauseBt = document.querySelector("#start-pause");
 const musicaFocoInput = document.querySelector("#alternar-musica");
+const iniciarOuPasarBt = document.querySelector("#start-pause span");
+const iconBt = document.querySelector(".app__card-primary-butto-icon");
+
 const musica = new Audio("/sons/luna-rise-part-one.mp3");
 const audioPlay = new Audio("/sons/play.wav");
 const audioPausa = new Audio("/sons/pause.mp3");
@@ -69,9 +72,9 @@ function alterarContexto(contexto) {
 
 const contagemRegressiva = () => {
   if (tempoDecorridoEmSegundos <= 0) {
-    audioTempoFinalizado.play();
-    zerar();
+    //audioTempoFinalizado.play();
     alert("Tempo finalizado!");
+    zerar();
     return;
   }
   tempoDecorridoEmSegundos -= 1;
@@ -88,9 +91,13 @@ function iniciarOuPausar() {
   }
   audioPlay.play();
   intervaloId = setInterval(contagemRegressiva, 1000);
+  iniciarOuPasarBt.textContent = "Pausar";
+  iconBt.setAttribute("src", `/imagens/pause.png`);
 }
 
 function zerar() {
   clearInterval(intervaloId);
+  iniciarOuPasarBt.textContent = "Começar";
+  iconBt.setAttribute("src", `/imagens/play_arrow.png`);
   intervaloId = null;
 }
